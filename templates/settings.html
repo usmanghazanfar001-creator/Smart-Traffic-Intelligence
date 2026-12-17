@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<form id="settings-form" class="card"><h2>Default parameters</h2>
+  <h3>Simulation</h3><div id="config" class="fields"></div>
+  <h3>Genetic Algorithm</h3><div id="ga-params" class="fields"></div>
+  <h3>Particle Swarm</h3><div id="pso-params" class="fields"></div>
+  <h3>Seeds and fitness weights</h3>
+  <div class="fields"><label>Training seeds<input type="text" id="train_seeds"></label><label>Evaluation seeds<input type="text" id="eval_seeds"></label><label>Queue weight<input type="number" step="0.1" id="w_queue"></label><label>Unserved weight<input type="number" step="0.1" id="w_unserved"></label></div>
+  <div class="row"><button type="submit">Save settings</button><button type="button" id="reset" class="ghost">Restore defaults</button></div>
+</form>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/settings.js') }}"></script>{% endblock %}

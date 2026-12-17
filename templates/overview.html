@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="kpis" id="kpis"></section>
+<div class="grid two">
+  <section class="card"><h2>Recent hourly counts <span class="tag" id="data-tag"></span></h2><div id="recent" class="chart"></div></section>
+  <section class="card"><h2>Next 4 hours <span class="tag pred">Prediction</span></h2><div id="forecast" class="chart"></div></section>
+</div>
+<div class="grid two">
+  <section class="card"><h2>Latest comparison <span class="tag sim">Simulation</span></h2><div id="compare" class="chart"></div><p class="muted" id="compare-note"></p></section>
+  <section class="card"><h2>Intersection snapshot <span class="tag sim">Simulation</span></h2>
+    <div class="row"><button id="snapshot">Run snapshot</button><span id="snap-status" class="muted"></span></div>
+    <div id="intersection" class="intersection small"></div>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/intersection.js') }}"></script>
+<script src="{{ url_for('static', filename='js/overview.js') }}"></script>
+{% endblock %}

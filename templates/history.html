@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card"><h2>Stored experiments</h2>
+  <label class="inline">Type <select id="kind"><option value="">All</option><option value="simulation">Simulation</option><option value="ga">GA</option><option value="pso">PSO</option><option value="comparison">Comparison</option></select></label>
+  <div id="list" class="table"></div></section>
+<section class="card" id="detail" hidden><h2 id="detail-title"></h2><p class="muted" id="detail-source"></p><div id="detail-metrics" class="table"></div><div id="detail-chart" class="chart"></div>
+  <details><summary>Request parameters</summary><pre id="detail-request"></pre></details></section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/history.js') }}"></script>{% endblock %}

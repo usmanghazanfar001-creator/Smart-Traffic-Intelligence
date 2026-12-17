@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }} · Smart Traffic Intelligence</title>
+  <meta name="theme-color" content="#07101f">
+  <link rel="icon" href="{{ url_for('static', filename='img/favicon.ico') }}" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='img/favicon-32.png') }}">
+  <link rel="apple-touch-icon" href="{{ url_for('static', filename='img/apple-touch-icon.png') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+<body data-page="{{ page }}">
+  <aside class="sidebar">
+    <a class="brand" href="/"><img src="{{ url_for('static', filename='img/logo.png') }}" alt="" width="46" height="46"><span>Smart Traffic<b>Intelligence</b></span></a>
+    {% set icons = {
+  'overview': 'M3 3h8v8H3zM13 3h8v5h-8zM13 10h8v11h-8zM3 13h8v8H3z',
+  'simulation': 'M8 2h8v20H8zM12 7h.01M12 12h.01M12 17h.01',
+  'predictions': 'M3 17l6-6 4 4 8-9M15 6h6v6',
+  'ga': 'M7 3c0 9 10 9 10 18M17 3c0 9-10 9-10 18M8.5 7h7M8.5 17h7',
+  'pso': 'M6 7h.01M16 5h.01M11 12h.01M19 13h.01M7 18h.01M15 19h.01',
+  'comparison': 'M4 21V11M12 21V4M20 21v-7',
+  'history': 'M12 7v5l3 2M21 12a9 9 0 1 1-9-9 9 9 0 0 1 9 9z',
+  'datasets': 'M4 6c0-4 16-4 16 0s-16 4-16 0v12c0 4 16 4 16 0V6M4 12c0 4 16 4 16 0',
+  'settings': 'M4 6h10M18 6h2M4 12h2M10 12h10M4 18h12M20 18h0M16 4v4M8 10v4M18 16v4'
+} %}
+    <nav>
+      {% for key, url, label in pages %}
+      <a href="{{ url }}" class="{{ 'active' if key == page }}" {% if key == page %}aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{ icons[key] }}"/></svg><span>{{ label }}</span></a>
+      {% endfor %}
+    </nav>
+    <footer><small>Powered by</small><b>NOVIQO TECH</b></footer>
+  </aside>
+  <main>
+    <header>
+      <h1>{{ title }}</h1>
+    </header>
+    <div id="message" role="status" aria-live="polite"></div>
+    {% block content %}{% endblock %}
+  </main>
+  {% if has_plotly %}<script src="{{ url_for('pages.plotly_js') }}"></script>{% endif %}
+  <script src="{{ url_for('static', filename='js/common.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

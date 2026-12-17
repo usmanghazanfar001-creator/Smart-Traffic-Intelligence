@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="grid two">
+  <form id="upload-form" class="card"><h2>Upload CSV</h2>
+    <p class="muted">Columns: <code>timestamp, north, south, east, west</code> (hourly counts). Minimum 336 complete hours, maximum 8 MB. Gaps up to 3 hours are forward-filled and excluded from training targets.</p>
+    <input type="file" id="file" accept=".csv" required> <button type="submit">Upload and validate</button></form>
+  <form id="generate-form" class="card"><h2>Generate synthetic data <span class="tag warn">Synthetic</span></h2>
+    <div class="fields"><label>Days<input type="number" id="days" value="120" min="15" max="1000"></label><label>Seed<input type="number" id="gseed" value="7" min="0"></label></div>
+    <button type="submit">Generate</button></form>
+</div>
+<section class="card"><h2>Datasets</h2><div id="list" class="table"></div></section>
+<section class="card" id="preview" hidden><h2 id="preview-title"></h2><div id="report" class="table"></div><div id="preview-chart" class="chart"></div></section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/datasets.js') }}"></script>{% endblock %}

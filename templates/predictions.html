@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="grid two">
+  <form id="train-form" class="card">
+    <h2>Train Random Forest</h2>
+    <div class="fields">
+      <label>Dataset<select id="dataset"></select></label>
+      <label>Trees<input type="number" id="n_estimators" value="100"></label>
+      <label>Max depth<input type="number" id="max_depth" value="16"></label>
+      <label>Min samples per leaf<input type="number" id="min_samples_leaf" value="2"></label>
+      <label>Test fraction (latest data)<input type="number" step="0.05" id="test_fraction" value="0.2"></label>
+      <label>Seed<input type="number" id="rf_seed" value="42"></label>
+    </div>
+    <button type="submit">Train model</button>
+  </form>
+  <form id="predict-form" class="card">
+    <h2>Forecast</h2>
+    <div class="fields">
+      <label>Model<select id="model"></select></label>
+      <label>Horizon (hours)<input type="number" id="horizon" value="4" min="1" max="24"></label>
+      <label>Origin<select id="origin"><option value="future">Future (after the data ends)</option><option value="backtest">Back-test (unseen test period)</option></select></label>
+      <label>Back-test start (optional)<input type="datetime-local" id="start_time"></label>
+    </div>
+    <div class="row"><button type="submit">Predict</button><a class="button ghost" href="/comparison?demand=prediction">Optimise for predicted demand →</a></div>
+  </form>
+</div>
+<section class="card"><h2>Forecast <span class="tag pred">Prediction</span></h2><div id="forecast" class="chart"></div><div id="forecast-table" class="table"></div></section>
+<section class="card"><h2>Model evaluation (one-hour-ahead, test period)</h2><p class="muted" id="model-info">No model trained yet.</p><div id="metrics" class="table"></div></section>
+<section class="card"><h2>Actual vs predicted (last test week)</h2>
+  <label class="inline">Approach <select id="direction"><option>north</option><option>south</option><option>east</option><option>west</option></select></label>
+  <div id="fit" class="chart"></div></section>
+<section class="card"><h2>Feature importance</h2><div id="importance" class="chart"></div></section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/predictions.js') }}"></script>{% endblock %}

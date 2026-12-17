@@ -1,0 +1,30 @@
+<form id="opt-form" class="card" data-algorithms="{{ algorithms }}">
+  <h2>Experiment setup</h2>
+  <div id="demand"></div>
+  <div id="config" class="fields"></div>
+  <div class="fields">
+    <label>Experiment name<input type="text" id="name" maxlength="100"></label>
+    <label>Training seeds (search)<input type="text" id="train_seeds"></label>
+    <label>Evaluation seeds (held out)<input type="text" id="eval_seeds"></label>
+    <label>Queue weight in fitness<input type="number" step="0.1" id="w_queue"></label>
+    <label>Unserved weight in fitness<input type="number" step="0.1" id="w_unserved"></label>
+  </div>
+  {% if 'ga' in algorithms %}<h3>Genetic Algorithm parameters</h3><div id="ga-params" class="fields"></div>{% endif %}
+  {% if 'pso' in algorithms %}<h3>Particle Swarm parameters</h3><div id="pso-params" class="fields"></div>{% endif %}
+  <button type="submit">Run {{ button }}</button>
+</form>
+<div id="results" hidden>
+  <section class="card"><h2>Held-out evaluation <span class="tag sim">Simulation</span></h2><p class="muted" id="source"></p><div id="summary" class="table"></div>
+    <div class="row" id="exports"></div></section>
+  <div class="grid two">
+    <section class="card"><h2>Convergence (best fitness, training seeds)</h2><div id="convergence" class="chart"></div></section>
+    <section class="card"><h2>Population / swarm mean fitness</h2><div id="mean" class="chart"></div></section>
+  </div>
+  <div class="grid two">
+    <section class="card"><h2>Average waiting time (s)</h2><div id="wait" class="chart"></div></section>
+    <section class="card"><h2>Throughput (vehicles/hour)</h2><div id="throughput" class="chart"></div></section>
+  </div>
+  <section class="card"><h2>Signal plans (NS / EW green seconds)</h2><div id="plans" class="table"></div></section>
+  <section class="card"><h2>Per evaluation seed: average wait (s)</h2><div id="per-seed" class="table"></div></section>
+  <section class="card" id="realized-card" hidden><h2>Back-test: same plans under the <em>actually recorded</em> counts <span class="tag sim">Simulation</span></h2><div id="realized" class="table"></div></section>
+</div>

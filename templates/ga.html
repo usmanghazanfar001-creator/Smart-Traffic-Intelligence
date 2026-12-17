@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block content %}
+{% with algorithms="ga", button="GA" %}{% include "_optimizer.html" %}{% endwith %}
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/optimizer.js') }}"></script>{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<form id="sim-form" class="card">
+  <h2>Scenario and signal controls</h2>
+  <div id="demand"></div>
+  <div id="config" class="fields"></div>
+  <div class="fields">
+    <label>Random seed<input type="number" id="seed" value="101" min="0"></label>
+    <label>Fixed NS green (s, blank = equal)<input type="number" id="ns_green"></label>
+    <label>Custom plan, one NS/EW pair per interval<input type="text" id="plan" placeholder="e.g. 40/20, 30/30"></label>
+  </div>
+  <button type="submit">Run simulation</button>
+</form>
+<div class="grid sim-grid">
+  <section class="card">
+    <h2>Intersection replay <span class="tag sim">Simulation</span></h2>
+    <div class="row">
+      <button id="play" disabled>Play</button>
+      <label class="inline">Speed <select id="speed"><option value="1">1×</option><option value="5" selected>5×</option><option value="20">20×</option><option value="60">60×</option></select></label>
+      <input type="range" id="scrub" min="0" max="0" value="0" disabled aria-label="simulation time">
+    </div>
+    <div id="intersection" class="intersection"></div>
+  </section>
+  <section><div class="kpis compact" id="metrics"></div>
+    <div class="card"><h2>Per approach</h2><div id="directions" class="table"></div></div></section>
+</div>
+<section class="card"><h2>Queue length over time <span class="tag sim">Simulation</span></h2><div id="queues" class="chart"></div></section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/intersection.js') }}"></script>
+<script src="{{ url_for('static', filename='js/simulation.js') }}"></script>
+{% endblock %}

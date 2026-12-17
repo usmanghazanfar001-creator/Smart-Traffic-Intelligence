@@ -1,0 +1,12 @@
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+data/private/
+models/trained/
+*.db
+*.sqlite3
+*.joblib
